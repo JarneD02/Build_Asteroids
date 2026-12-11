@@ -1,7 +1,14 @@
 import pygame
 
 from circleshape import CircleShape
-from constants import LINE_WIDTH, PLAYER_RADIUS, PLAYER_SPEED, PLAYER_TURN_SPEED
+from constants import (
+    LINE_WIDTH,
+    PLAYER_RADIUS,
+    PLAYER_SHOOT_SPEED,
+    PLAYER_SPEED,
+    PLAYER_TURN_SPEED,
+)
+from shot import Shot
 
 
 class Player(CircleShape):
@@ -36,7 +43,15 @@ class Player(CircleShape):
         if keys[pygame.K_DOWN]:
             self.move(-dt)
 
+        if keys[pygame.K_SPACE]:
+            self.shoot()
+
     def move(self, dt: float) -> None:
         dir = pygame.Vector2(0, 1).rotate(self.rotation)
         vector = dir * PLAYER_SPEED * dt
         self.position += vector
+
+    def shoot(self):
+        shot = Shot(*self.position)
+        dir = pygame.Vector2(0, 1).rotate(self.rotation)
+        shot.velocity = dir * PLAYER_SHOOT_SPEED
